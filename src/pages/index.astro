@@ -1,0 +1,248 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, PLATFORMS, WORLDS } from '../config';
+
+const description =
+  'Plecky is a rhythm platformer: run and jump a plectrum with legs through levels built on the beat of rock and metal songs. Coming to iOS, Apple TV, Android, Steam and Windows for €5.';
+
+const gameLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: 'Plecky',
+  alternateName: 'Plecky: Rhythm Platformer',
+  description,
+  url: SITE.url,
+  image: `${SITE.url}/og/home.jpg`,
+  genre: ['Rhythm game', 'Platformer', 'Music game'],
+  gamePlatform: ['iOS', 'iPadOS', 'tvOS', 'Android', 'Steam', 'Windows'],
+  applicationCategory: 'Game',
+  playMode: ['SinglePlayer', 'MultiPlayer'],
+  author: { '@type': 'Person', name: SITE.author, url: SITE.linkedin },
+  offers: {
+    '@type': 'Offer',
+    price: SITE.priceValue,
+    priceCurrency: SITE.currency,
+    availability: 'https://schema.org/PreOrder',
+    url: SITE.url,
+  },
+  trailer: {
+    '@type': 'VideoObject',
+    name: 'Plecky trailer',
+    description: '30 seconds of Plecky gameplay with the real music.',
+    thumbnailUrl: `${SITE.url}/video/poster.jpg`,
+    contentUrl: `${SITE.url}/video/plecky-trailer.mp4`,
+    uploadDate: '2026-11-30',
+    duration: 'PT30S',
+  },
+};
+
+const features = [
+  { img: 'chase', title: 'Run on the beat', text: 'Beat blocks blink in time, movers step on the bar and catapults fire on the downbeat. Every ticket you grab brings in a new layer of the song.' },
+  { img: 'coco', title: 'Meet Coco', text: 'A Jack Russell who runs along. Jump on his back and you go higher. Fall in a pit next to him and he catches you.' },
+  { img: 'rex', title: 'Fight the roadie', text: 'Every world ends with a chase and a boss fight. The roadie throws his instrument at you, on the beat of course. You get a bazooka.' },
+];
+
+const ctas = [
+  { href: '/testing/', world: WORLDS.jam, emblem: 'jam', kicker: 'Play it first', title: 'Join the public test', text: 'Get the beta on your phone, tablet or PC and tell us what sucks.' },
+  { href: '/bands/', world: WORLDS.death, emblem: 'death', kicker: 'Bands wanted', title: 'Your music in the game', text: 'We are looking for metal bands. Your songs as levels, your drummer as a boss.' },
+  { href: '/bugs/', world: WORLDS.thrash, emblem: 'thrash', kicker: 'Found something?', title: 'Report a bug', text: 'Stuck in a wall, or a ticket you can\'t grab? Tell us.' },
+];
+---
+<Base title="Plecky: the rhythm platformer | iOS, Apple TV, Android, Steam, Windows" {description} world="tutorial" og="/og/home.jpg">
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(gameLd)} />
+  <link slot="head" rel="preload" as="image" href="/video/poster.jpg" />
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="tag">Rhythm platformer</p>
+        <h1 class="stroke">Plecky</h1>
+        <p class="hero-lead">A plectrum with legs and rock hair. Run, jump and rock through levels built on the beat of real songs.</p>
+        <div class="hero-btns">
+          <a class="btn" href="/testing/" data-track="cta_click" data-track-label="hero_testing"><span>Join the play test</span></a>
+          <a class="btn ghost" href="/game/"><span>The game</span></a>
+        </div>
+      </div>
+
+      <div class="screen">
+        <video id="trailer" autoplay muted loop playsinline preload="metadata" poster="/video/poster.jpg" width="1280" height="720" aria-label="Plecky gameplay trailer">
+          <source src="/video/plecky-trailer.mp4" type="video/mp4" />
+        </video>
+        <button class="sound" type="button" id="sound">🔊 Sound on</button>
+        <div class="price" aria-label={`Price: ${SITE.price}`}>
+          <span class="price-small">only</span>
+          <span class="price-big">{SITE.price}</span>
+          <span class="price-small">no ads</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="floor home-floor">
+    <img class="floor-plecky" src="/img/plecky/rock-rocker.svg" alt="Plecky the plectrum" width="80" height="104" />
+    <img class="floor-coco" src="/img/coco/russell-run_a.svg" alt="Coco the dog" width="120" height="75" />
+  </div>
+
+  <section class="platforms wrap" aria-labelledby="platforms-h">
+    <h2 id="platforms-h">Coming soon to</h2>
+    <ul>
+      {PLATFORMS.map((p) => (
+        <li class="platform" data-track="click_platform" data-track-label={p.id}>
+          <span class="p-name">{p.name}</span>
+          <span class="p-store">{p.store}</span>
+          <span class="p-price">Coming soon · {SITE.price}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="dim">One price, every level, no ads and nothing collected. Also plays with a keyboard, a game pad or a MIDI instrument.</p>
+  </section>
+
+  <section class="features wrap" aria-labelledby="features-h">
+    <h2 id="features-h" class="sr-only">What's in the game</h2>
+    {features.map((f, i) => (
+      <article class={`feature ${i % 2 ? 'flip' : ''}`}>
+        <img src={`/img/shots/${f.img}.jpg`} alt={`Plecky screenshot: ${f.title}`} width="1280" height="720" loading="lazy" />
+        <div class="panel">
+          <div>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        </div>
+      </article>
+    ))}
+    <p class="more"><a class="btn" href="/game/"><span>Everything about the game</span></a></p>
+  </section>
+
+  <section class="worlds-band" aria-label="The worlds">
+    <div class="worlds-track">
+      {[...Object.entries(WORLDS), ...Object.entries(WORLDS)].map(([k, w]) => (
+        <span class="w" style={`--c:${w.accent}`}>
+          <img src={`/img/emblems/${k}.svg`} alt="" width="56" height="56" loading="lazy" />{w.name}
+        </span>
+      ))}
+    </div>
+  </section>
+
+  <section class="ctas wrap" aria-labelledby="ctas-h">
+    <h2 id="ctas-h">Get in the band</h2>
+    <div class="cta-grid">
+      {ctas.map((c) => (
+        <a class="cta" href={c.href} style={`--bg:${c.world.bg};--accent:${c.world.accent};--ground:${c.world.ground}`}>
+          <img src={`/img/emblems/${c.emblem}.svg`} alt="" width="96" height="96" loading="lazy" />
+          <span class="tag">{c.kicker}</span>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+          <span class="go">Go →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+  (function () {
+    var v = document.getElementById('trailer'), b = document.getElementById('sound');
+    if (!v || !b) return;
+    var told = false;
+    b.addEventListener('click', function () {
+      v.muted = !v.muted;
+      if (!v.muted) { v.currentTime = 0; v.play(); }
+      b.textContent = v.muted ? '🔊 Sound on' : '🔇 Sound off';
+      if (!told && !v.muted && window.gtag) { window.gtag('event', 'video_play', { video_title: 'Plecky trailer' }); told = true; }
+    });
+  })();
+</script>
+</Base>
+
+<style>
+  .hero {
+    position: relative; overflow: hidden;
+    padding: clamp(3rem, 7vw, 6rem) 0 clamp(4rem, 8vw, 7rem);
+    background:
+      radial-gradient(circle at 75% 45%, rgba(245,148,41,0.28), transparent 50%),
+      repeating-linear-gradient(115deg, rgba(0,0,0,0.14) 0 22px, transparent 22px 44px),
+      var(--bg);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .hero h1 { font-size: clamp(5rem, 13vw, 10rem); color: var(--orange); margin: 0.12em 0 0.1em; }
+  .hero-lead { font-size: clamp(1.4rem, 2.2vw, 1.8rem); max-width: 30ch; color: #fff; font-weight: 600; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; margin-top: 1.5rem; }
+
+  .screen { position: relative; transform: rotate(1.5deg); }
+  .screen video {
+    width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000;
+    border: 5px solid var(--outline); border-radius: 6px;
+    box-shadow: 14px 14px 0 var(--orange), 14px 14px 0 4px var(--outline);
+  }
+  .sound {
+    position: absolute; left: 14px; bottom: 14px;
+    font: italic 700 1rem/1 'Barlow Condensed'; text-transform: uppercase;
+    color: #fff; background: rgba(0,0,0,0.65); border: 2px solid #fff; padding: 0.45rem 0.8rem;
+    transform: skewX(var(--skew)); cursor: pointer;
+  }
+  .sound:hover { background: #fff; color: var(--ink); }
+
+  .price {
+    position: absolute; right: -28px; top: -48px;
+    width: clamp(110px, 13vw, 170px); aspect-ratio: 1;
+    display: grid; place-content: center; text-align: center;
+    background: var(--yellow); color: var(--ink);
+    clip-path: polygon(50% 0, 61% 14%, 79% 9%, 80% 27%, 97% 33%, 87% 50%, 97% 67%, 80% 73%, 79% 91%, 61% 86%, 50% 100%, 39% 86%, 21% 91%, 20% 73%, 3% 67%, 13% 50%, 3% 33%, 20% 27%, 21% 9%, 39% 14%);
+    transform: rotate(12deg);
+    animation: beat 0.75s infinite;
+  }
+  .price-big { font: italic 700 clamp(2.2rem, 4vw, 3.4rem)/0.9 'Barlow Condensed'; }
+  .price-small { font: 700 clamp(0.7rem, 1vw, 0.9rem)/1.1 'Barlow Condensed'; text-transform: uppercase; }
+
+  .home-floor { height: 80px; }
+  .floor-plecky { position: absolute; bottom: calc(100% - 8px); left: 12%; width: 64px; height: auto; z-index: 2; animation: bob 0.75s infinite; }
+  .floor-coco { position: absolute; bottom: calc(100% - 6px); left: calc(12% + 74px); width: 110px; height: auto; z-index: 2; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero { padding-bottom: 7rem; }
+    .price { right: -6px; top: -40px; }
+  }
+
+  .platforms { padding-top: 4rem; padding-bottom: 2rem; text-align: center; }
+  .platforms ul { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+  .platform {
+    display: grid; gap: 0.2rem; padding: 1.2rem 1rem;
+    background: var(--panel-dark); border: 3px solid var(--outline); border-bottom: 6px solid var(--orange);
+    transform: skewX(var(--skew));
+  }
+  .platform > * { transform: skewX(10deg); }
+  .p-name { font: italic 700 1.7rem/1 'Barlow Condensed'; text-transform: uppercase; color: #fff; }
+  .p-store { color: var(--text-dim); font-size: 1rem; }
+  .p-price { color: var(--orange); font-weight: 700; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .features { display: grid; gap: 3rem; padding-top: 3rem; padding-bottom: 4rem; }
+  .feature { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
+  .feature.flip { grid-template-columns: 1fr 1.4fr; }
+  .feature.flip img { order: 2; }
+  .feature img { border: 4px solid var(--outline); box-shadow: 10px 10px 0 var(--orange); width: 100%; height: auto; }
+  .feature.flip img { box-shadow: -10px 10px 0 var(--cyan); }
+  .more { text-align: center; margin-top: 1rem; }
+  @media (max-width: 760px) {
+    .feature, .feature.flip { grid-template-columns: 1fr; }
+    .feature.flip img { order: 0; }
+  }
+
+  .worlds-band { background: var(--ink); border-block: 3px solid var(--outline); overflow: hidden; padding: 1rem 0; }
+  .worlds-track { display: flex; gap: 2.5rem; width: max-content; animation: scroll 30s linear infinite; }
+  .w { display: flex; align-items: center; gap: 0.6rem; font: italic 700 1.6rem/1 'Barlow Condensed'; text-transform: uppercase; color: var(--c); white-space: nowrap; }
+  .w img { width: 56px; height: 56px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  .ctas { padding-top: 4rem; padding-bottom: 5rem; }
+  .cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .cta {
+    position: relative; display: block; padding: 1.6rem; text-decoration: none; color: var(--text);
+    background: linear-gradient(160deg, var(--bg) 60%, var(--ground));
+    border: 3px solid var(--outline); box-shadow: 8px 8px 0 var(--accent);
+    transition: transform 0.15s;
+  }
+  .cta:hover { transform: translate(-3px, -3px) rotate(-1deg); color: var(--text); }
+  .cta img { width: 96px; height: 96px; margin-bottom: 0.6rem; }
+  .cta h3 { margin-top: 0.6rem; }
+  .cta .go { font: italic 700 1.3rem 'Barlow Condensed'; text-transform: uppercase; color: var(--accent); }
+</style>

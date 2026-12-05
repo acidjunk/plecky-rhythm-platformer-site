@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Privacy" description="What the Plecky website and game collect. Short version: very little." world="blues">
+  <section class="wrap priv">
+    <p class="tag">Privacy</p>
+    <h1 class="stroke">The short version</h1>
+
+    <div class="panel"><div>
+      <h2>The game</h2>
+      <p>No accounts, no ads, nothing collected. LAN play (BAND) only talks to devices on your own Wi-Fi.</p>
+    </div></div>
+
+    <div class="panel"><div>
+      <h2>This website</h2>
+      <p>
+        We use Google Analytics to count visitors and see which pages people read. It only sets cookies if you click
+        "Allow stats". Without that, Google gets cookieless pings (no cookies, no ID). IP addresses are anonymized,
+        and we don't use any of it for ads.
+      </p>
+      <p><button class="btn" type="button" data-open-consent><span>Change my cookie choice</span></button></p>
+    </div></div>
+
+    <div class="panel"><div>
+      <h2>The forms</h2>
+      <p>
+        The sign-up and bug forms go through <a href="https://formspree.io/legal/privacy-policy">Formspree</a>, which mails
+        them to us. We only use your mail address to send you the test invite, answer your band or bug message, and nothing
+        else. Want it removed? Send a message on <a href={SITE.linkedin}>LinkedIn</a>.
+      </p>
+    </div></div>
+  </section>
+</Base>
+
+<style>
+  .priv { max-width: 860px; padding-top: 4rem; padding-bottom: 5rem; display: grid; gap: 1.5rem; }
+  .priv h1 { color: var(--top); font-size: clamp(3rem, 8vw, 5rem); }
+  .priv h2 { font-size: 2rem; color: var(--accent); }
+</style>

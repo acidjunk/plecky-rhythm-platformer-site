@@ -1,0 +1,200 @@
+---
+import Base from '../layouts/Base.astro';
+import { WORLDS } from '../config';
+
+const worldText: Record<string, string> = {
+  tutorial: 'Learn the moves. Hint signs tell you what everything does.',
+  rock: 'Riffs, ramps and the first roadie: Rex Riot.',
+  metal: 'Faster and darker. The chase here is a whole level on a jetpack.',
+  blues: 'Slow grooves, slides and ice. Bring Coco.',
+  death: 'Blast beats, spikes and Grim Reaper waiting at the end.',
+  thrash: 'Mosh pits, trampolines and catapults at 200+ BPM.',
+  bonus: 'The weird stuff. Free falls, breaks and secrets.',
+  jam: 'The rhythm levels: hit the notes on the lanes with keys, touch or a MIDI instrument.',
+};
+
+const avatars = [
+  'rock-rocker', 'metal-metal', 'goth-goth', 'funk-disco', 'grunge-flannel', 'stoner-fuzz',
+  'trash-thrash', 'raggea-reggae', 'rock-rockabilly', 'metal-doom', 'goth-victorian', 'stoner-desert',
+];
+const coco = ['russell-sit', 'russell-run_a', 'russell-jump', 'russell-bark'];
+---
+<Base
+  title="The Game: seven worlds, Coco, bosses and real music"
+  description="What's in Plecky: seven worlds by music genre, a dog called Coco, chases and roadie boss fights, a jetpack, the glitter guitar, rhythm levels, LAN play and avatar themes."
+  world="rock"
+  og="/og/game.jpg"
+>
+  <section class="g-hero">
+    <div class="wrap">
+      <p class="tag">The game</p>
+      <h1 class="stroke">Every level<br /><span>is a song</span></h1>
+      <p class="g-lead">
+        Plecky runs and jumps through platform levels that are built on the beat. Each level is made from the loops of
+        one song, and every checkpoint you reach brings the next part of the song in. Miss the beat and you feel it.
+      </p>
+    </div>
+    <img class="g-guitar" src="/img/emblems/rock.svg" alt="" width="400" height="400" />
+  </section>
+  <div class="floor"></div>
+
+  <section class="wrap sec" aria-labelledby="worlds-h">
+    <h2 id="worlds-h">Seven worlds <span class="dim">+ JAM</span></h2>
+    <p class="dim">Each world is a genre with its own look. They open one after the other, and the tickets you collect open the levels inside.</p>
+    <div class="carousel" tabindex="0" aria-label="Worlds, scroll sideways">
+      {Object.entries(WORLDS).map(([k, w]) => (
+        <article class="world-card" style={`--wbg:${w.bg};--wground:${w.ground};--wtop:${w.top};--wacc:${w.accent}`}>
+          <img src={`/img/emblems/${k}.svg`} alt={`${w.name} emblem`} width="160" height="160" loading="lazy" />
+          <h3>{w.name}</h3>
+          <p>{worldText[k]}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec split wrap" aria-labelledby="coco-h">
+    <div>
+      <h2 id="coco-h">Coco</h2>
+      <p>
+        Coco is a comic-strip Jack Russell. He waits at the first checkpoint and follows you from there. He can't die: left
+        behind, he poofs away and pops up next to you.
+      </p>
+      <p>
+        His back is a platform. Jump on him, jump again and you go higher than you ever could alone. Fall into a pit while
+        he's close and you land on his back instead. Some glitter guitars are only reachable with him.
+      </p>
+    </div>
+    <div class="coco-poses">
+      {coco.map((c) => <img src={`/img/coco/${c}.svg`} alt={`Coco: ${c.replace('russell-', '').replace('_a', '')}`} loading="lazy" width="320" height="200" />)}
+    </div>
+  </section>
+
+  <section class="sec bosses" aria-labelledby="boss-h">
+    <div class="wrap">
+      <h2 id="boss-h">Every world ends with a fight</h2>
+      <div class="boss-grid">
+        <figure>
+          <img src="/img/shots/chase.jpg" alt="Chasing a band member in Catch Me" width="1280" height="720" loading="lazy" />
+          <figcaption><b>End level 1: the chase.</b> A band member ran off with his instrument. Catch him before you fall off the left of the screen.</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/shots/highfive.jpg" alt="High five with confetti after catching the runner" width="1280" height="720" loading="lazy" />
+          <figcaption>Caught him? <b>High five</b>, with confetti.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="/img/shots/grim.jpg" alt="Boss fight against Grim Reaper on stage" width="1280" height="720" loading="lazy" />
+          <figcaption><b>End level 2: the roadie.</b> He throws his instrument at you on the beat: throws, note volleys, stomps and charges. You fight back Worms style with a bazooka, banana bombs and a ninja rope.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap gadgets" aria-labelledby="gadgets-h">
+    <h2 id="gadgets-h">Stuff to grab</h2>
+    <div class="gadget-grid">
+      <div class="gadget">
+        <img src="/img/shots/jet.jpg" alt="Plecky flying with the jetpack" width="1280" height="720" loading="lazy" />
+        <h3>Jetpack</h3><p>Ten seconds of flight. Tap to hover, hold to climb.</p>
+      </div>
+      <div class="gadget">
+        <img src="/img/shots/guitar.jpg" alt="The glitter guitar high above the level" width="1280" height="720" loading="lazy" />
+        <h3>Glitter guitar</h3><p>One hidden in every world. 1000 points and a riff, if you can reach it.</p>
+      </div>
+      <div class="gadget">
+        <img src="/img/shots/gig.jpg" alt="The star card with fireworks at the end of a level" width="1280" height="720" loading="lazy" />
+        <h3>Three stars</h3><p>One for the gig, one for every ticket, one for no deaths. Fireworks included.</p>
+      </div>
+    </div>
+    <p class="dim">Plus power-ups: high jump, shield, float and a magnet for the tickets.</p>
+  </section>
+
+  <section class="sec modes" aria-labelledby="modes-h">
+    <div class="wrap mode-grid">
+      <div class="panel" style="--accent:#4FC3E8">
+        <div>
+          <h3 id="modes-h">JAM</h3>
+          <p>The rhythm levels. Play the notes on the lanes with the keys, your fingers or a real MIDI instrument. And make your own charts in the editor.</p>
+        </div>
+      </div>
+      <div class="panel" style="--accent:#A1E870">
+        <div>
+          <h3>BAND</h3>
+          <p>Play with friends on the same Wi-Fi. One hosts, everyone starts together, one camera for the band, scores at the end. Up to eight players.</p>
+        </div>
+      </div>
+      <div class="panel" style="--accent:#FF6FB5">
+        <div>
+          <h3>Real music</h3>
+          <p>The levels are cut from real songs, loop by loop. We're looking for <a href="/bands/">bands who want to be in the game</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="avatars-h">
+    <h2 id="avatars-h">Make your Plecky</h2>
+    <p class="dim">Hair, eyes, mouths, hands, feet, hats. Fourteen themes like Cowboy, Astronaut, Pirate, Viking and Ninja, or roll a random one.</p>
+    <div class="avatars">
+      {avatars.map((a, i) => (
+        <img src={`/img/plecky/${a}.svg`} alt={`Plecky avatar: ${a.split('-')[1]}`} width="400" height="520" loading="lazy" style={`animation-delay:${(i % 4) * 0.19}s`} />
+      ))}
+    </div>
+    <p style="text-align:center;margin-top:2.5rem"><a class="btn" href="/testing/"><span>Try it in the play test</span></a></p>
+  </section>
+</Base>
+
+<style>
+  .g-hero {
+    position: relative; overflow: hidden;
+    padding: 5rem 0 4rem;
+    background:
+      radial-gradient(circle at 80% 40%, rgba(232,162,74,0.35), transparent 45%),
+      repeating-linear-gradient(115deg, rgba(0,0,0,0.12) 0 18px, transparent 18px 36px),
+      var(--bg);
+  }
+  .g-hero h1 { color: var(--top); }
+  .g-hero h1 span { color: #fff; }
+  .g-lead { max-width: 46ch; font-size: 1.45rem; }
+  .g-guitar { position: absolute; right: -40px; bottom: -40px; width: min(46vw, 460px); height: auto; transform: rotate(-14deg); opacity: 0.9; pointer-events: none; }
+  @media (max-width: 760px) { .g-guitar { opacity: 0.25; } }
+
+  .sec { padding-top: 4.5rem; padding-bottom: 1rem; }
+
+  .carousel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1rem 0 1.5rem; }
+  .carousel:focus-visible { outline: 3px solid var(--accent); }
+  .world-card {
+    scroll-snap-align: start;
+    background: linear-gradient(var(--wbg) 0 calc(100% - 26px), var(--wtop) calc(100% - 26px) calc(100% - 20px), var(--wground) calc(100% - 20px));
+    border: 3px solid var(--outline); box-shadow: 6px 6px 0 rgba(0,0,0,0.5);
+    padding: 1.4rem 1.2rem 2.6rem; text-align: center;
+  }
+  .world-card img { width: 140px; height: 140px; margin: 0 auto 0.6rem; filter: drop-shadow(4px 6px 0 rgba(0,0,0,0.4)); }
+  .world-card h3 { color: var(--wacc); }
+  .world-card p { font-size: 1.1rem; margin: 0; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  .coco-poses { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: #f4efe6; padding: 1.2rem; border: 4px solid var(--outline); transform: rotate(1.5deg); box-shadow: 10px 10px 0 var(--top); }
+  .coco-poses img { width: 100%; height: auto; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+
+  .bosses { background: var(--ink); margin-top: 4rem; padding-bottom: 4rem; border-block: 3px solid var(--outline); }
+  .boss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .boss-grid .wide { grid-column: 1 / -1; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border: 3px solid var(--outline); }
+  figcaption { margin-top: 0.6rem; font-size: 1.15rem; color: var(--text-dim); }
+  figcaption b { color: #fff; }
+  @media (max-width: 760px) { .boss-grid { grid-template-columns: 1fr; } }
+
+  .gadget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 1rem; }
+  .gadget img { width: 100%; height: auto; border: 3px solid var(--outline); box-shadow: 6px 6px 0 var(--top); margin-bottom: 1rem; }
+  .gadget:nth-child(2) img { transform: rotate(-1.5deg); }
+  .gadget:nth-child(3) img { transform: rotate(1deg); }
+
+  .modes { padding-bottom: 1rem; }
+  .mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .mode-grid h3 { color: var(--accent); }
+
+  .avatars { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 1rem; margin-top: 1.5rem; padding: 2rem 1rem 0; background: linear-gradient(transparent 82%, var(--top) 82% calc(82% + 6px), var(--ground) calc(82% + 6px)); }
+  .avatars img { width: 100%; height: auto; animation: bob 0.75s infinite ease-in-out; }
+</style>

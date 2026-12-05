@@ -1,0 +1,139 @@
+---
+import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
+import Consent from '../components/Consent.astro';
+import { SITE, WORLDS, type WorldKey } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  world: WorldKey;
+  og?: string;
+  noindex?: boolean;
+}
+
+const { title, description, world, og = '/og/home.jpg', noindex = false } = Astro.props;
+const w = WORLDS[world];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(og, Astro.site).href;
+const fullTitle = title.includes('Plecky') ? title : `${title} | Plecky, the rhythm platformer`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const nav = [
+  { href: '/game/', label: 'The Game', emblem: 'rock' },
+  { href: '/testing/', label: 'Play Test', emblem: 'jam' },
+  { href: '/bands/', label: 'Bands', emblem: 'death' },
+  { href: '/bugs/', label: 'Bugs', emblem: 'thrash' },
+];
+
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Plecky',
+  alternateName: 'Plecky Rhythm Platformer',
+  url: SITE.url,
+  publisher: { '@type': 'Person', name: SITE.author, sameAs: [SITE.linkedin] },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={w.bg} />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="preload" href="/fonts/BarlowCondensed-BoldItalic.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/BarlowCondensed-Medium.ttf" as="font" type="font/ttf" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Plecky" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(siteLd)} />
+    <slot name="head" />
+    <Analytics />
+  </head>
+  <body
+    class={`world-${world}`}
+    style={`--bg:${w.bg};--ground:${w.ground};--top:${w.top};--accent:${w.accent}`}
+  >
+    <header class="site-nav">
+      <nav class="wrap" aria-label="Main">
+        <a class="logo" href="/" aria-label="Plecky home">
+          <img src="/icon-192.png" alt="" width="40" height="40" />
+          <b>Plecky</b>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <ul class="nav-links" id="nav-links">
+          {nav.map((n) => (
+            <li>
+              <a href={n.href} aria-current={path === n.href.replace(/\/$/, '') ? 'page' : undefined}>
+                <span><img src={`/img/emblems/${n.emblem}.svg`} alt="" width="26" height="26" /></span>
+                <span>{n.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <div class="title" style="font-size:2rem">Plecky</div>
+          <div class="dim">A rhythm platformer. Coming to iOS, Apple TV, Android, Steam and Windows for {SITE.price}.</div>
+          <div class="footer-emblems" aria-hidden="true">
+            {Object.keys(WORLDS).map((k) => <img src={`/img/emblems/${k}.svg`} alt="" width="30" height="30" loading="lazy" />)}
+          </div>
+        </div>
+        <div>
+          <ul>
+            <li><a href="/game/">The game</a></li>
+            <li><a href="/testing/">Play test</a></li>
+            <li><a href="/bands/">For bands</a></li>
+            <li><a href="/bugs/">Report a bug</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><button class="linklike" type="button" data-open-consent>Cookie settings</button></li>
+          </ul>
+          <p class="dim" style="margin-top:0.8rem">
+            Made by <a href={SITE.linkedin} rel="author">{SITE.author}</a> (and the kids). Read the <a href={SITE.blog}>dev blog</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <Consent />
+    <script is:inline>
+      (function () {
+        var t = document.querySelector('.nav-toggle'), l = document.getElementById('nav-links');
+        if (t && l) t.addEventListener('click', function () {
+          var open = l.classList.toggle('open');
+          t.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      })();
+    </script>
+  </body>
+</html>

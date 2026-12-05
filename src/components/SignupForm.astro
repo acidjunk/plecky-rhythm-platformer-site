@@ -1,0 +1,122 @@
+---
+import { FORMSPREE_ENDPOINT, PLATFORMS } from '../config';
+
+interface Props {
+  kind: 'testing' | 'band' | 'bug';
+  button?: string;
+}
+const { kind, button } = Astro.props;
+
+const subjects = {
+  testing: 'Plecky: public test sign-up',
+  band: 'Plecky: band wants to make music',
+  bug: 'Plecky: bug report',
+};
+const done = {
+  testing: { title: "You're on the list!", text: "When the public test opens you'll get a mail with the link. Grab your headphones." },
+  band: { title: 'Rock on!', text: "Thanks! I'll listen to your stuff and get back to you." },
+  bug: { title: 'Bug squashed! (almost)', text: 'Thanks for the report. Most fixes land in the weekly build.' },
+};
+const id = `form-${kind}`;
+---
+<form class="form" id={id} action={FORMSPREE_ENDPOINT} method="POST" data-kind={kind}>
+  <input type="hidden" name="_subject" value={subjects[kind]} />
+  <input type="hidden" name="type" value={kind} />
+  <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+
+  {kind === 'testing' && (
+    <>
+      <div class="row">
+        <label>Name <input type="text" name="name" autocomplete="name" required /></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+      </div>
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="form-legend" style="font:italic 700 1.05rem 'Barlow Condensed';text-transform:uppercase;letter-spacing:.04em;margin-bottom:.4rem">What do you play on?</legend>
+        <div class="checks">
+          {PLATFORMS.map((p) => (
+            <label class="check"><input type="checkbox" name="platforms" value={p.name} /> {p.name}</label>
+          ))}
+        </div>
+      </fieldset>
+      <label>Anything else? <small>Optional. Your age group, what games you like, if you play an instrument...</small>
+        <textarea name="message" rows="3"></textarea>
+      </label>
+    </>
+  )}
+
+  {kind === 'band' && (
+    <>
+      <div class="row">
+        <label>Band name <input type="text" name="band" required /></label>
+        <label>Your name <input type="text" name="name" autocomplete="name" required /></label>
+      </div>
+      <div class="row">
+        <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+        <label>Genre
+          <select name="genre">
+            <option>Rock</option><option>Metal</option><option>Death Metal</option><option>Thrash</option>
+            <option>Stoner</option><option>Grunge</option><option>Blues Rock</option><option>Punk</option><option>Something else</option>
+          </select>
+        </label>
+      </div>
+      <label>Where can I hear you? <small>Spotify, Bandcamp, YouTube, SoundCloud, website</small>
+        <input type="url" name="music_link" placeholder="https://" required />
+      </label>
+      <label>Tell me about the band <small>Optional. Stems available? Tempo of your songs? Ideas for a level?</small>
+        <textarea name="message" rows="4"></textarea>
+      </label>
+    </>
+  )}
+
+  {kind === 'bug' && (
+    <>
+      <div class="row">
+        <label>Platform
+          <select name="platform" required>
+            {PLATFORMS.map((p) => <option>{p.name}</option>)}
+            <option>macOS</option><option>Linux / Steam Deck</option>
+          </select>
+        </label>
+        <label>Build <small>Version and build number from the title screen</small>
+          <input type="text" name="build" placeholder="0.7.0 (123)" />
+        </label>
+      </div>
+      <label>Level <small>Optional</small> <input type="text" name="level" placeholder="e.g. Hell Is Waking, checkpoint 3" /></label>
+      <label>What happened? <small>And what did you expect to happen?</small>
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+      <label>Email <small>Optional, only if you're OK with a question back</small>
+        <input type="email" name="email" autocomplete="email" />
+      </label>
+    </>
+  )}
+
+  <p class="form-error" role="alert">Hmm, that didn't go through. Try again in a minute?</p>
+  <div><button class="btn" type="submit"><span>{button ?? 'Send'}</span></button></div>
+</form>
+<div class="form-done" role="status">
+  <div class="stars" aria-hidden="true">★★★</div>
+  <h3>{done[kind].title}</h3>
+  <p>{done[kind].text}</p>
+</div>
+
+<script is:inline define:vars={{ id }}>
+  (function () {
+    var f = document.getElementById(id);
+    if (!f || !window.fetch) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      f.classList.remove('failed');
+      var btn = f.querySelector('button[type=submit]');
+      btn.disabled = true;
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('bad status');
+          f.classList.add('sent');
+          if (window.gtag) window.gtag('event', 'sign_up', { method: f.getAttribute('data-kind') });
+        })
+        .catch(function () { f.classList.add('failed'); })
+        .finally(function () { btn.disabled = false; });
+    });
+  })();
+</script>

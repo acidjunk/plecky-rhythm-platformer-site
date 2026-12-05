@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://plecky-rhythm-platformer.com/sitemap-index.xml

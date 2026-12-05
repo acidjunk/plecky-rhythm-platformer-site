@@ -1,0 +1,36 @@
+---
+import { GA_MEASUREMENT_ID } from '../config';
+const enabled = /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID) && GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX';
+---
+{enabled && (
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie choice">
+    <p><b>Can we count you?</b> We use Google Analytics to see how many people visit and which pages they like. No ads, no selling. <a href="/privacy/">More info</a></p>
+    <div class="btns">
+      <button class="btn" type="button" data-consent="granted"><span>Allow stats</span></button>
+      <button class="btn ghost" type="button" data-consent="denied"><span>No thanks</span></button>
+    </div>
+  </div>
+)}
+<script is:inline>
+  (function () {
+    var box = document.getElementById('consent');
+    function get() { try { return localStorage.getItem('plecky-consent'); } catch (e) { return null; } }
+    function set(v) {
+      try { localStorage.setItem('plecky-consent', v); } catch (e) {}
+      if (window.gtag) window.gtag('consent', 'update', { analytics_storage: v });
+      if (box) box.classList.remove('show');
+    }
+    if (box) {
+      if (!get()) box.classList.add('show');
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-consent]');
+        if (b) set(b.getAttribute('data-consent'));
+      });
+    }
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-open-consent]') && box) box.classList.add('show');
+      var t = e.target.closest('[data-track]');
+      if (t && window.gtag) window.gtag('event', t.getAttribute('data-track'), { label: t.getAttribute('data-track-label') || '' });
+    });
+  })();
+</script>

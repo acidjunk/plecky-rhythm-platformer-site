@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import SignupForm from '../components/SignupForm.astro';
+---
+<Base
+  title="Report a bug"
+  description="Found a bug in Plecky? Stuck in a wall, music off the beat, a ticket you can't grab? Report it here. Fixes land in the weekly build."
+  world="thrash"
+  og="/og/bugs.jpg"
+>
+  <div class="hazard" aria-hidden="true"></div>
+  <section class="wrap bug-hero">
+    <div>
+      <p class="tag">Bug report</p>
+      <h1 class="glitch" data-text="Found a bug?">Found a bug?</h1>
+      <p class="lead">
+        Plecky gets a batch of fixes every week. Most of them come from people playing it and telling us what broke.
+        So: thanks for helping!
+      </p>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i> <span>plecky --autoplay</span></div>
+<pre>&gt; level a27-rex-riot ........ <b>OK</b>
+&gt; level hell-is-waking ...... <b>OK</b>
+&gt; music on the beat ......... <b>OK</b>
+&gt; coco on screen ............ <b>OK</b>
+&gt; is it fun? ................ <em>???</em>
+&gt; ticket under stage light .. <s>FAIL</s> <b>FIXED</b>
+&gt; _</pre>
+    </div>
+  </section>
+
+  <section class="wrap bug-grid">
+    <div class="bug-form">
+      <h2>Tell us what happened</h2>
+      <SignupForm kind="bug" button="Squash it" />
+    </div>
+    <aside class="tips">
+      <h3>A good bug report</h3>
+      <ol>
+        <li><b>Which build?</b> The version and build number are on the title screen.</li>
+        <li><b>Where?</b> The level name and roughly where: checkpoint 3, the boss, the menu.</li>
+        <li><b>What did you do?</b> "I jumped on Coco while the platform moved" helps a lot more than "it broke".</li>
+        <li><b>Can you do it again?</b> If it happens every time, say so. Those are the easy ones.</li>
+        <li><b>Screenshot or video?</b> Mention it and leave your mail, we'll ask for it.</li>
+      </ol>
+      <div class="fixed">
+        <img src="/img/shots/rex.jpg" alt="Rex Riot arena, with the ticket now clear of the stage light" width="1280" height="720" loading="lazy" />
+        <p><b>Recently squashed:</b> the concert ticket in the middle of the roadie arenas was stuck inside a stage light. Not anymore.</p>
+      </div>
+    </aside>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+</Base>
+
+<style>
+  .hazard { height: 22px; background: repeating-linear-gradient(-45deg, var(--top) 0 22px, #141A14 22px 44px); border-block: 3px solid var(--outline); }
+  .bug-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; padding-top: 4rem; padding-bottom: 3rem; }
+  .bug-hero h1 { color: var(--top); position: relative; }
+  .glitch::before, .glitch::after { content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; }
+  .glitch::before { color: var(--red); transform: translate(-3px, 0); clip-path: inset(0 0 62% 0); animation: glitch 2.4s infinite steps(1); mix-blend-mode: screen; }
+  .glitch::after { color: var(--cyan); transform: translate(3px, 0); clip-path: inset(58% 0 0 0); animation: glitch 2.4s infinite steps(1) reverse; mix-blend-mode: screen; }
+  @keyframes glitch {
+    0%, 86%, 100% { transform: translate(0); opacity: 0; }
+    88% { transform: translate(-6px, 2px); opacity: 1; }
+    92% { transform: translate(5px, -2px); opacity: 1; }
+    96% { transform: translate(-2px, 1px); opacity: 1; }
+  }
+  .lead { font-size: 1.45rem; max-width: 40ch; }
+
+  .term { background: #050805; border: 3px solid var(--outline); box-shadow: 10px 10px 0 var(--ground); font-family: ui-monospace, Menlo, Consolas, monospace; transform: rotate(1.2deg); }
+  .term-bar { display: flex; align-items: center; gap: 6px; padding: 0.5rem 0.8rem; background: var(--ground); font-size: 0.85rem; color: var(--text-dim); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #FF5964; }
+  .term-bar i:nth-child(2) { background: #FFE34A; }
+  .term-bar i:nth-child(3) { background: #A1E870; }
+  .term-bar span { margin-left: 0.5rem; }
+  .term pre { margin: 0; padding: 1rem 1.2rem 1.2rem; font-size: clamp(0.72rem, 1.4vw, 0.95rem); line-height: 1.7; color: #8FD14F; white-space: pre-wrap; }
+  .term b { color: #A1E870; }
+  .term em { color: #FFE34A; font-style: normal; }
+  .term s { color: #FF5964; }
+  @media (max-width: 860px) { .bug-hero { grid-template-columns: 1fr; } }
+
+  .bug-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; padding-top: 2rem; padding-bottom: 5rem; align-items: start; }
+  .bug-form { background: rgba(47,74,42,0.35); border: 3px solid var(--outline); border-top: 8px solid var(--top); padding: clamp(1.2rem, 3vw, 2.2rem); }
+  .tips ol { padding-left: 1.4rem; margin: 0 0 2rem; }
+  .tips li { margin-bottom: 0.7rem; }
+  .tips li::marker { color: var(--top); font-weight: 700; }
+  .tips b { color: #fff; }
+  .fixed { background: var(--panel); padding: 1rem; border-left: 6px solid var(--green); }
+  .fixed img { width: 100%; height: auto; border: 2px solid var(--outline); margin-bottom: 0.8rem; }
+  .fixed p { margin: 0; font-size: 1.1rem; }
+  @media (max-width: 860px) { .bug-grid { grid-template-columns: 1fr; } }
+</style>
