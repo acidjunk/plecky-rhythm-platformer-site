@@ -17,7 +17,7 @@ export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mpqjjpnb';
 
 // Google Analytics 4 Measurement ID (looks like G-ABC123XYZ).
 // Leave the placeholder in and no analytics code is rendered at all.
-export const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+export const GA_MEASUREMENT_ID = 'G-E4M94WYP9L';
 
 export const PLATFORMS = [
   { id: 'ios', name: 'iPhone & iPad', store: 'App Store' },
