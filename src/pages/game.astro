@@ -6,7 +6,7 @@ const worldText: Record<string, string> = {
   tutorial: 'Learn the moves. Hint signs tell you what everything does.',
   rock: 'Riffs, ramps and the first roadie: Rex Riot.',
   metal: 'Faster and darker. The chase here is a whole level on a jetpack.',
-  blues: 'Slow grooves, slides and ice. Bring Coco.',
+  blues: 'Slow grooves, slides and ice.',
   death: 'Blast beats, spikes and Grim Reaper waiting at the end.',
   thrash: 'Mosh pits, trampolines and catapults at 200+ BPM.',
   bonus: 'The weird stuff. Free falls, breaks and secrets.',
@@ -17,11 +17,10 @@ const avatars = [
   'rock-rocker', 'metal-metal', 'goth-goth', 'funk-disco', 'grunge-flannel', 'stoner-fuzz',
   'trash-thrash', 'raggea-reggae', 'rock-rockabilly', 'metal-doom', 'goth-victorian', 'stoner-desert',
 ];
-const coco = ['russell-sit', 'russell-run_a', 'russell-jump', 'russell-bark'];
 ---
 <Base
-  title="The Game: seven worlds, Coco, bosses and real music"
-  description="What's in Plecky: seven worlds by music genre, a dog called Coco, chases and roadie boss fights, a jetpack, the glitter guitar, rhythm levels, LAN play and avatar themes."
+  title="The Game: seven worlds, bosses and real music"
+  description="What's in Plecky: seven worlds by music genre, chases and roadie boss fights, a jetpack, the glitter guitar, rhythm levels, LAN play and avatar themes."
   world="rock"
   og="/og/game.jpg"
 >
@@ -49,23 +48,6 @@ const coco = ['russell-sit', 'russell-run_a', 'russell-jump', 'russell-bark'];
           <p>{worldText[k]}</p>
         </article>
       ))}
-    </div>
-  </section>
-
-  <section class="sec split wrap" aria-labelledby="coco-h">
-    <div>
-      <h2 id="coco-h">Coco</h2>
-      <p>
-        Coco is a comic-strip Jack Russell. He waits at the first checkpoint and follows you from there. He can't die: left
-        behind, he poofs away and pops up next to you.
-      </p>
-      <p>
-        His back is a platform. Jump on him, jump again and you go higher than you ever could alone. Fall into a pit while
-        he's close and you land on his back instead. Some glitter guitars are only reachable with him.
-      </p>
-    </div>
-    <div class="coco-poses">
-      {coco.map((c) => <img src={`/img/coco/${c}.svg`} alt={`Coco: ${c.replace('russell-', '').replace('_a', '')}`} loading="lazy" width="320" height="200" />)}
     </div>
   </section>
 
@@ -171,11 +153,6 @@ const coco = ['russell-sit', 'russell-run_a', 'russell-jump', 'russell-bark'];
   .world-card img { width: 140px; height: 140px; margin: 0 auto 0.6rem; filter: drop-shadow(4px 6px 0 rgba(0,0,0,0.4)); }
   .world-card h3 { color: var(--wacc); }
   .world-card p { font-size: 1.1rem; margin: 0; }
-
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
-  .coco-poses { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: #f4efe6; padding: 1.2rem; border: 4px solid var(--outline); transform: rotate(1.5deg); box-shadow: 10px 10px 0 var(--top); }
-  .coco-poses img { width: 100%; height: auto; }
-  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
 
   .bosses { background: var(--ink); margin-top: 4rem; padding-bottom: 4rem; border-block: 3px solid var(--outline); }
   .boss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
