@@ -20,7 +20,7 @@ const avatars = [
 ---
 <Base
   title="The Game: seven worlds, bosses and real music"
-  description="What's in Plecky: seven worlds by music genre, chases and roadie boss fights, a jetpack, the glitter guitar, rhythm levels, LAN play and avatar themes."
+  description="What's in Plecky: seven worlds by music genre, end levels with a chase and a boss, a jetpack, the glitter guitar, rhythm levels, LAN play and avatar themes."
   world="rock"
   og="/og/game.jpg"
 >
@@ -55,18 +55,14 @@ const avatars = [
     <div class="wrap">
       <h2 id="boss-h">Every world ends with a fight</h2>
       <div class="boss-grid">
-        <figure>
-          <img src="/img/shots/chase.jpg" alt="Chasing a band member in Catch Me" width="1280" height="720" loading="lazy" />
-          <figcaption><b>End level 1: the chase.</b> A band member ran off with his instrument. Catch him before you fall off the left of the screen.</figcaption>
-        </figure>
-        <figure>
-          <img src="/img/shots/highfive.jpg" alt="High five with confetti after catching the runner" width="1280" height="720" loading="lazy" />
-          <figcaption>Caught him? <b>High five</b>, with confetti.</figcaption>
-        </figure>
-        <figure class="wide">
-          <img src="/img/shots/grim.jpg" alt="Boss fight against Grim Reaper on stage" width="1280" height="720" loading="lazy" />
-          <figcaption><b>End level 2: the roadie.</b> He throws his instrument at you on the beat: throws, note volleys, stomps and charges. You fight back Worms style with a bazooka, banana bombs and a ninja rope.</figcaption>
-        </figure>
+        <div class="panel"><div>
+          <h3>End level 1: the chase</h3>
+          <p>A band member ran off with his instrument. Catch him before you fall off the left of the screen.</p>
+        </div></div>
+        <div class="panel"><div>
+          <h3>End level 2: the roadie</h3>
+          <p>A boss fight on the beat. What he throws at you, and how you fight back? You'll see.</p>
+        </div></div>
       </div>
     </div>
   </section>
@@ -156,11 +152,7 @@ const avatars = [
 
   .bosses { background: var(--ink); margin-top: 4rem; padding-bottom: 4rem; border-block: 3px solid var(--outline); }
   .boss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  .boss-grid .wide { grid-column: 1 / -1; }
-  figure { margin: 0; }
-  figure img { width: 100%; height: auto; border: 3px solid var(--outline); }
-  figcaption { margin-top: 0.6rem; font-size: 1.15rem; color: var(--text-dim); }
-  figcaption b { color: #fff; }
+  .boss-grid h3 { color: var(--top); }
   @media (max-width: 760px) { .boss-grid { grid-template-columns: 1fr; } }
 
   .gadget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 1rem; }
