@@ -16,7 +16,7 @@ const { title, description, world, og = '/og/home.jpg', noindex = false } = Astr
 const w = WORLDS[world];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(og, Astro.site).href;
-const fullTitle = title.includes('Plecky') ? title : `${title} | Plecky, the rhythm platformer`;
+const fullTitle = title.includes('Plecky') ? title : `${title} | Plecky`;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const nav = [
@@ -26,13 +26,33 @@ const nav = [
   { href: '/bugs/', label: 'Bugs', emblem: 'thrash' },
 ];
 
+// Who makes Plecky. The VideoGame on the home page points here with publisher @id.
 const siteLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Plecky',
-  alternateName: 'Plecky Rhythm Platformer',
-  url: SITE.url,
-  publisher: { '@type': 'Person', name: SITE.author, sameAs: [SITE.linkedin] },
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#org`,
+      name: 'Plecky',
+      alternateName: 'Plecky Rhythm Platformer',
+      url: `${SITE.url}/`,
+      logo: `${SITE.url}/icon-512.png`,
+      foundingDate: SITE.started,
+      foundingLocation: { '@type': 'Country', name: 'Netherlands' },
+      founder: { '@type': 'Person', '@id': `${SITE.url}/#rene`, name: SITE.author, url: SITE.linkedin, sameAs: [SITE.linkedin, 'https://renedohmen.nl/'] },
+      sameAs: [SITE.discord, SITE.blog],
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: `${SITE.url}/contact/` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#site`,
+      name: 'Plecky',
+      alternateName: 'Plecky Rhythm Platformer',
+      url: `${SITE.url}/`,
+      inLanguage: 'en',
+      publisher: { '@id': `${SITE.url}/#org` },
+    },
+  ],
 };
 ---
 <!doctype html>
@@ -45,6 +65,7 @@ const siteLd = {
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content={w.bg} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon-32.png" />
@@ -92,6 +113,12 @@ const siteLd = {
               </a>
             </li>
           ))}
+          <li class="nav-discord">
+            <a href={SITE.discord} rel="noopener" data-track="discord_click" data-track-label="nav">
+              <span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm4.5 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg></span>
+              <span>Discord</span>
+            </a>
+          </li>
         </ul>
       </nav>
     </header>
@@ -115,11 +142,14 @@ const siteLd = {
             <li><a href="/testing/">Play test</a></li>
             <li><a href="/bands/">For bands</a></li>
             <li><a href="/bugs/">Report a bug</a></li>
+            <li><a href={SITE.discord} rel="noopener">Discord</a></li>
+            <li><a href="/contact/">Contact</a></li>
             <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
             <li><button class="linklike" type="button" data-open-consent>Cookie settings</button></li>
           </ul>
           <p class="dim" style="margin-top:0.8rem">
-            Made by <a href={SITE.linkedin} rel="author">{SITE.author}</a> (and the kids). Read the <a href={SITE.blog}>dev blog</a>.
+            Made in the Netherlands by <a href={SITE.linkedin} rel="author">{SITE.author}</a> (and the kids). Read the <a href={SITE.blog}>dev blog</a>.
           </p>
         </div>
       </div>

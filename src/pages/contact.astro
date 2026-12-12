@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+
+const ways = [
+  { href: SITE.discord, kicker: 'Fastest', title: 'Discord', text: 'Questions, ideas, screenshots, complaints. I read everything there.', color: '#5865F2', ext: true },
+  { href: '/bugs/', kicker: 'Something broke?', title: 'Bug report', text: 'The form goes straight to my mailbox, with the build and platform in it.', color: '#8FD14F' },
+  { href: '/bands/', kicker: 'Band or musician?', title: 'Send your music', text: 'Sign up your band and send a link to your songs.', color: '#C8313A' },
+  { href: SITE.linkedin, kicker: 'Press or business', title: 'LinkedIn', text: `Send ${SITE.author} a message.`, color: '#4FC3E8', ext: true },
+];
+---
+<Base
+  title="Contact"
+  description="Who makes Plecky and how to reach us: Discord for questions and the community, forms for bugs and bands, LinkedIn for press. Plus a small press kit."
+  world="bonus"
+>
+  <section class="wrap c-hero">
+    <p class="tag">Contact</p>
+    <h1 class="stroke">Who's behind Plecky</h1>
+    <p class="lead">
+      Plecky is made by {SITE.author}, a developer from the Netherlands, with his kids as the first testers and
+      level critics. Work on it started in {SITE.started}. The whole story is on the <a href={SITE.blog}>dev blog</a>.
+    </p>
+  </section>
+
+  <section class="wrap ways" aria-label="Ways to reach us">
+    {ways.map((w) => (
+      <a class="way" href={w.href} style={`--c:${w.color}`} rel={w.ext ? 'noopener' : undefined}>
+        <span class="tag">{w.kicker}</span>
+        <h2>{w.title}</h2>
+        <p>{w.text}</p>
+        <span class="go">Go →</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="wrap press" aria-labelledby="press-h">
+    <h2 id="press-h">Press kit</h2>
+    <dl>
+      <dt>Name</dt><dd>Plecky (Plecky: Rhythm Platformer)</dd>
+      <dt>Genre</dt><dd>Rhythm platformer</dd>
+      <dt>Platforms</dt><dd>iOS, iPadOS, Apple TV, Android, Steam, Windows</dd>
+      <dt>Price</dt><dd>{SITE.price}, no ads, no in-app purchases</dd>
+      <dt>Release</dt><dd>No date yet, public test running</dd>
+      <dt>Made by</dt><dd>{SITE.author}, the Netherlands</dd>
+    </dl>
+    <ul class="files">
+      <li><a href="/video/plecky-trailer.mp4" download>Trailer (MP4, 720p, 26 s)</a></li>
+      <li><a href="/img/shots/run.jpg" download>Screenshot: Hell Is Waking</a></li>
+      <li><a href="/img/shots/coco.jpg" download>Screenshot: Coco</a></li>
+      <li><a href="/img/shots/worlds.jpg" download>Screenshot: the worlds</a></li>
+      <li><a href="/icon-512.png" download>Icon (512 px)</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .c-hero { padding-top: 4rem; padding-bottom: 2rem; }
+  .c-hero h1 { color: var(--top); font-size: clamp(3rem, 8vw, 5.5rem); }
+  .lead { font-size: 1.45rem; max-width: 52ch; }
+
+  .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; padding-bottom: 3rem; }
+  .way {
+    display: block; padding: 1.5rem; text-decoration: none; color: var(--text);
+    background: var(--panel-dark); border: 3px solid var(--outline); border-top: 8px solid var(--c);
+    box-shadow: 8px 8px 0 var(--c); transition: transform 0.15s;
+  }
+  .way:hover { transform: translate(-3px, -3px) rotate(-1deg); color: var(--text); }
+  .way .tag { background: var(--c); color: #fff; }
+  .way h2 { font-size: 2.2rem; margin-top: 0.6rem; }
+  .way .go { font: italic 700 1.3rem 'Barlow Condensed'; text-transform: uppercase; color: var(--c); }
+
+  .press { padding-bottom: 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; align-items: start; }
+  .press h2 { grid-column: 1 / -1; color: var(--top); }
+  .press dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.2rem; margin: 0; }
+  .press dt { font: italic 700 1.2rem 'Barlow Condensed'; text-transform: uppercase; color: var(--accent); }
+  .press dd { margin: 0; }
+  .files { margin: 0; padding-left: 1.2rem; }
+  .files li { margin-bottom: 0.4rem; }
+  @media (max-width: 760px) { .press { grid-template-columns: 1fr; } }
+</style>

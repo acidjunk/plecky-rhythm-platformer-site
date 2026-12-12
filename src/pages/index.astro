@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITE, PLATFORMS, WORLDS } from '../config';
 
 const description =
-  'Plecky is a rhythm platformer: run and jump a plectrum with legs through levels built on the beat of rock and metal songs. Coming to iOS, Apple TV, Android, Steam and Windows for €5.';
+  'A rhythm platformer: run a plectrum with legs through levels built on the beat of real metal songs. Coming to iOS, Apple TV, Android, Steam and PC for €5.';
 
 const gameLd = {
   '@context': 'https://schema.org',
@@ -17,7 +17,8 @@ const gameLd = {
   gamePlatform: ['iOS', 'iPadOS', 'tvOS', 'Android', 'Steam', 'Windows'],
   applicationCategory: 'Game',
   playMode: ['SinglePlayer', 'MultiPlayer'],
-  author: { '@type': 'Person', name: SITE.author, url: SITE.linkedin },
+  author: { '@id': `${SITE.url}/#rene` },
+  publisher: { '@id': `${SITE.url}/#org` },
   offers: {
     '@type': 'Offer',
     price: SITE.priceValue,
@@ -47,9 +48,9 @@ const ctas = [
   { href: '/bugs/', world: WORLDS.thrash, emblem: 'thrash', kicker: 'Found something?', title: 'Report a bug', text: 'Stuck in a wall, or a ticket you can\'t grab? Tell us.' },
 ];
 ---
-<Base title="Plecky: the rhythm platformer | iOS, Apple TV, Android, Steam, Windows" {description} world="tutorial" og="/og/home.jpg">
+<Base title="Plecky: rhythm platformer for iOS, Android, Steam & PC" {description} world="tutorial" og="/og/home.jpg">
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(gameLd)} />
-  <link slot="head" rel="preload" as="image" href="/video/poster.jpg" />
+  <link slot="head" rel="preload" as="image" href="/video/poster.jpg" fetchpriority="high" />
 
   <section class="hero">
     <div class="wrap hero-grid">
@@ -64,7 +65,8 @@ const ctas = [
       </div>
 
       <div class="screen">
-        <video id="trailer" autoplay muted loop playsinline preload="metadata" poster="/video/poster.jpg" width="1280" height="720" aria-label="Plecky gameplay trailer">
+        <video id="trailer" muted loop playsinline preload="none" poster="/video/poster.jpg" width="1280" height="720" aria-label="Plecky gameplay trailer">
+          <source src="/video/plecky-trailer-640.mp4" type="video/mp4" media="(max-width: 760px)" />
           <source src="/video/plecky-trailer.mp4" type="video/mp4" />
         </video>
         <button class="sound" type="button" id="sound">🔊 Sound on</button>
@@ -122,6 +124,34 @@ const ctas = [
     </div>
   </section>
 
+  <section class="discord" aria-labelledby="discord-h">
+    <div class="wrap discord-grid">
+      <div class="discord-copy">
+        <p class="tag">Community</p>
+        <h2 id="discord-h">Hang out with<br />the band</h2>
+        <p class="discord-lead">
+          Plecky has a Discord. That's where the weekly builds get announced first, where testers share their
+          scores and screenshots, and where you can tell me straight away which level is too hard.
+        </p>
+        <ul class="discord-list">
+          <li>New builds and test invites</li>
+          <li>Show your best runs and your Plecky</li>
+          <li>Ideas, bugs and complaints, all welcome</li>
+          <li>Bands: drop your music</li>
+        </ul>
+        <a class="btn discord-btn" href={SITE.discord} rel="noopener" data-track="discord_click" data-track-label="home"><span>Join the Discord</span></a>
+      </div>
+      <div class="chat" aria-hidden="true">
+        <div class="chat-head"><b>#</b> general</div>
+        <div class="msg"><img src="/img/plecky/metal-metal.svg" alt="" width="40" height="52" loading="lazy" /><div><b style="color:#9AA0AD">metalhead</b><p>3 stars on Magic Metal, finally 🤘</p></div></div>
+        <div class="msg"><img src="/img/plecky/funk-disco.svg" alt="" width="40" height="52" loading="lazy" /><div><b style="color:#FF6FB5">disco_dan</b><p>is the new build out yet?</p></div></div>
+        <div class="msg"><img src="/img/plecky/rock-rocker.svg" alt="" width="40" height="52" loading="lazy" /><div><b style="color:#F59429">plecky</b><p>yes! new build is up, check the announcements</p></div></div>
+        <div class="msg"><img src="/img/coco/russell-run_a.svg" alt="" width="56" height="35" loading="lazy" /><div><b style="color:#A1E870">coco</b><p>woof</p></div></div>
+        <div class="chat-input">Message #general</div>
+      </div>
+    </div>
+  </section>
+
   <section class="ctas wrap" aria-labelledby="ctas-h">
     <h2 id="ctas-h">Get in the band</h2>
     <div class="cta-grid">
@@ -142,6 +172,10 @@ const ctas = [
     var v = document.getElementById('trailer'), b = document.getElementById('sound');
     if (!v || !b) return;
     var told = false;
+    // Start the trailer after the page is in, so the poster shows first (faster on phones).
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function start() { if (!still) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
     b.addEventListener('click', function () {
       v.muted = !v.muted;
       if (!v.muted) { v.currentTime = 0; v.play(); }
@@ -231,6 +265,34 @@ const ctas = [
   .w { display: flex; align-items: center; gap: 0.6rem; font: italic 700 1.6rem/1 'Barlow Condensed'; text-transform: uppercase; color: var(--c); white-space: nowrap; }
   .w img { width: 56px; height: 56px; }
   @keyframes scroll { to { transform: translateX(-50%); } }
+
+  .discord {
+    background:
+      repeating-linear-gradient(115deg, rgba(0,0,0,0.12) 0 22px, transparent 22px 44px),
+      linear-gradient(135deg, #3C45A5, #5865F2 70%);
+    border-bottom: 3px solid var(--outline);
+    padding: clamp(3rem, 6vw, 5rem) 0;
+  }
+  .discord-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .discord .tag { background: #fff; color: #5865F2; }
+  .discord h2 { color: #fff; font-size: clamp(2.6rem, 6vw, 4.4rem); }
+  .discord-lead { font-size: clamp(1.3rem, 2vw, 1.55rem); color: #fff; max-width: 40ch; }
+  .discord-list { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; gap: 0.3rem; }
+  .discord-list li::before { content: '♪ '; color: var(--yellow); font-weight: 700; }
+  .discord-btn { --accent: var(--yellow); }
+  .chat {
+    background: #313338; color: #DBDEE1; border: 4px solid var(--outline); border-radius: 8px;
+    box-shadow: 14px 14px 0 var(--yellow), 14px 14px 0 4px var(--outline);
+    transform: rotate(-1.5deg); padding-bottom: 0.8rem; font-family: system-ui, sans-serif; font-size: 1rem;
+  }
+  .chat-head { padding: 0.7rem 1rem; border-bottom: 1px solid #1F2023; font-weight: 700; color: #fff; }
+  .chat-head b { color: #80848E; margin-right: 0.2rem; }
+  .msg { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.55rem 1rem; }
+  .msg img { width: 40px; height: auto; flex: none; }
+  .msg b { font-size: 0.95rem; }
+  .msg p { margin: 0.1rem 0 0; }
+  .chat-input { margin: 0.4rem 1rem 0; padding: 0.6rem 0.9rem; background: #383A40; border-radius: 6px; color: #80848E; }
+  @media (max-width: 860px) { .discord-grid { grid-template-columns: 1fr; } .chat { transform: none; } }
 
   .ctas { padding-top: 4rem; padding-bottom: 5rem; }
   .cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }

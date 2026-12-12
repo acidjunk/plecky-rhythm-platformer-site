@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { WORLDS } from '../config';
+import { SITE, WORLDS } from '../config';
 
 const worldText: Record<string, string> = {
   tutorial: 'Learn the moves. Hint signs tell you what everything does.',
@@ -13,21 +13,37 @@ const worldText: Record<string, string> = {
   jam: 'The rhythm levels: hit the notes on the lanes with keys, touch or a MIDI instrument.',
 };
 
+const faq = [
+  { q: 'What platforms is Plecky on?', a: 'iPhone, iPad, Apple TV, Android, Steam and Windows. It also plays with a keyboard, a game pad or a MIDI instrument.' },
+  { q: 'What does it cost?', a: `${SITE.price}, once. Every level is in it, there are no ads and no in-app purchases.` },
+  { q: 'When does it come out?', a: 'There is no release date yet. The game is in testing now, with a new build every week. Sign up for the play test to play it first.' },
+  { q: 'Who makes Plecky?', a: `${SITE.author}, a developer from the Netherlands, together with his kids. Work started in ${SITE.started}. Follow along on the dev blog or the Discord.` },
+  { q: 'Can I play with friends?', a: 'Yes. In BAND mode up to eight players on the same Wi-Fi play the same level together.' },
+  { q: 'Is the music real?', a: 'Every level is cut from a real song, loop by loop. The first songs are made with Suno, and we are looking for bands to put their own music in.' },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
 const avatars = [
   'rock-rocker', 'metal-metal', 'goth-goth', 'funk-disco', 'grunge-flannel', 'stoner-fuzz',
   'trash-thrash', 'raggea-reggae', 'rock-rockabilly', 'metal-doom', 'goth-victorian', 'stoner-desert',
 ];
 ---
 <Base
-  title="The Game: seven worlds, bosses and real music"
-  description="What's in Plecky: seven worlds by music genre, end levels with a chase and a boss, a jetpack, the glitter guitar, rhythm levels, LAN play and avatar themes."
+  title="The game: seven worlds and real music"
+  description="What's in Plecky: seven worlds by music genre, end levels with a chase and a boss, rhythm levels, LAN play with friends, avatar themes and a FAQ."
   world="rock"
   og="/og/game.jpg"
 >
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
   <section class="g-hero">
     <div class="wrap">
       <p class="tag">The game</p>
-      <h1 class="stroke">Every level<br /><span>is a song</span></h1>
+      <h1 class="stroke">Every level <br /><span>is a song</span></h1>
       <p class="g-lead">
         Plecky runs and jumps through platform levels that are built on the beat. Each level is made from the loops of
         one song, and every checkpoint you reach brings the next part of the song in. Miss the beat and you feel it.
@@ -119,6 +135,19 @@ const avatars = [
     </div>
     <p style="text-align:center;margin-top:2.5rem"><a class="btn" href="/testing/"><span>Try it in the play test</span></a></p>
   </section>
+
+  <section class="sec wrap faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq-list">
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+    <p class="dim">Something else? Ask it on <a href={SITE.discord} rel="noopener">Discord</a>.</p>
+  </section>
 </Base>
 
 <style>
@@ -165,5 +194,13 @@ const avatars = [
   .mode-grid h3 { color: var(--accent); }
 
   .avatars { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 1rem; margin-top: 1.5rem; padding: 2rem 1rem 0; background: linear-gradient(transparent 82%, var(--top) 82% calc(82% + 6px), var(--ground) calc(82% + 6px)); }
+  .faq { padding-bottom: 4rem; }
+  .faq-list { display: grid; gap: 0.8rem; margin: 1.5rem 0; }
+  .faq details { background: var(--panel-dark); border: 3px solid var(--outline); border-left: 8px solid var(--top); }
+  .faq summary { cursor: pointer; padding: 0.9rem 1.2rem; font: italic 700 1.45rem/1.1 'Barlow Condensed'; text-transform: uppercase; color: #fff; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; float: right; color: var(--top); }
+  .faq details[open] summary::after { content: '–'; }
+  .faq details p { margin: 0; padding: 0 1.2rem 1.1rem; }
   .avatars img { width: 100%; height: auto; animation: bob 0.75s infinite ease-in-out; }
 </style>

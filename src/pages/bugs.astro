@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
+import { SITE } from '../config';
 ---
 <Base
   title="Report a bug"
@@ -42,7 +43,7 @@ import SignupForm from '../components/SignupForm.astro';
         <li><b>Where?</b> The level name and roughly where: checkpoint 3, the boss, the menu.</li>
         <li><b>What did you do?</b> "I jumped on Coco while the platform moved" helps a lot more than "it broke".</li>
         <li><b>Can you do it again?</b> If it happens every time, say so. Those are the easy ones.</li>
-        <li><b>Screenshot or video?</b> Mention it and leave your mail, we'll ask for it.</li>
+        <li><b>Screenshot or video?</b> Mention it and leave your mail, we'll ask for it. Or drop it on <a href={SITE.discord} rel="noopener">Discord</a>.</li>
       </ol>
       <div class="fixed">
         <p><b>Recently squashed:</b> a concert ticket was stuck inside a stage light, so you couldn't grab it. Not anymore.</p>

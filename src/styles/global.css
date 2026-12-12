@@ -155,6 +155,9 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
 .nav-links a img { width: 26px; height: 26px; }
 .nav-links a:hover { background: var(--panel); color: #fff; }
 .nav-links a[aria-current='page'] { background: var(--accent); color: var(--ink); }
+.nav-links .nav-discord a { background: #5865F2; color: #fff; margin-left: 0.4rem; }
+.nav-links .nav-discord a:hover { background: #fff; color: #5865F2; }
+.nav-links .nav-discord svg { display: block; }
 .nav-toggle { display: none; }
 
 @media (max-width: 760px) {
@@ -170,6 +173,7 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
   }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 0.6rem 0.9rem; font-size: 1.4rem; }
+  .nav-links .nav-discord a { margin: 0.4rem 0 0; }
 }
 
 /* ---------- footer ---------- */

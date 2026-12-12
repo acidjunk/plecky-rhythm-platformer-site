@@ -1,0 +1,11 @@
+# Plecky
+
+> Plecky is a rhythm platformer by René Dohmen (the Netherlands). You run and jump a plectrum with legs and rock hair through levels built on the beat of real rock and metal songs. Coming to iOS, iPadOS, Apple TV, Android, Steam and Windows for €5, no ads, no in-app purchases. No release date yet; a public play test is running.
+
+- [The game](https://plecky-rhythm-platformer.com/game/): worlds, modes, avatars and FAQ
+- [Play test](https://plecky-rhythm-platformer.com/testing/): sign up to play it before release
+- [Bands](https://plecky-rhythm-platformer.com/bands/): bands can send in music for levels
+- [Report a bug](https://plecky-rhythm-platformer.com/bugs/)
+- [Contact and press kit](https://plecky-rhythm-platformer.com/contact/)
+- [Discord](https://discord.gg/DVANeVGBe): the Plecky community
+- [Dev blog](https://renedohmen.nl/plecky-a-plectrum-with-rock-hair/)

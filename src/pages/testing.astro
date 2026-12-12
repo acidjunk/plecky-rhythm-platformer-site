@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
+import { SITE } from '../config';
 
 const lanes = [
   { c: '#FF5964', notes: [0, 1.5, 2.25] },
@@ -27,7 +28,7 @@ const lanes = [
 
     <div class="wrap t-inner">
       <p class="tag">Public test</p>
-      <h1 class="stroke">Play it<br />before it's out</h1>
+      <h1 class="stroke">Play it <br />before it's out</h1>
       <p class="t-lead">
         The bot plays every level every night. It can tell if a level can be finished. It can't tell if it's any fun.
         That's where you come in.
@@ -71,6 +72,7 @@ const lanes = [
         <li>Can you get three stars? Should you?</li>
         <li>Does the boss feel fair?</li>
       </ul>
+      <p class="disc">Testers hang out on <a href={SITE.discord} rel="noopener" data-track="discord_click" data-track-label="testing">Discord</a>: new builds get announced there first.</p>
       <img src="/img/shots/levels.jpg" alt="The level cards of the Tutorial world" width="1280" height="720" loading="lazy" />
     </aside>
   </section>
@@ -110,6 +112,8 @@ const lanes = [
   .what ul { padding-left: 1.2rem; margin: 0 0 1.5rem; }
   .what li { margin-bottom: 0.4rem; }
   .what li::marker { content: '♪ '; color: var(--accent); }
+  .disc { background: #5865F2; color: #fff; padding: 0.8rem 1rem; border: 3px solid var(--outline); margin-bottom: 1.5rem; }
+  .disc a { color: #fff; font-weight: 700; }
   .what img { width: 100%; height: auto; border: 3px solid var(--outline); transform: rotate(2deg); }
   @media (max-width: 860px) { .signup { grid-template-columns: 1fr; } }
 </style>

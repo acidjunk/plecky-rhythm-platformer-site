@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base
+  title="Terms"
+  description="The short terms for the Plecky play test and for bands who send in music: what test builds are, who owns your songs, and what we do with feedback."
+  world="metal"
+>
+  <section class="wrap terms">
+    <p class="tag">Terms</p>
+    <h1 class="stroke">The fine print</h1>
+    <p class="dim">Short and in plain words. Questions about any of it? Ask on <a href={SITE.discord} rel="noopener">Discord</a> or <a href="/contact/">contact us</a>.</p>
+
+    <div class="panel"><div>
+      <h2>The play test</h2>
+      <ul>
+        <li>Test builds are unfinished. Things can break, levels change and save data can get lost between builds.</li>
+        <li>Signing up doesn't guarantee an invite. Places per platform can be limited.</li>
+        <li>Please don't share test builds, invite links or keys with others.</li>
+        <li>Your feedback and bug reports help make the game better, and we may use them for that without paying you or naming you.</li>
+        <li>You can leave the test at any time. Ask us and we'll remove your mail address.</li>
+      </ul>
+    </div></div>
+
+    <div class="panel"><div>
+      <h2>Bands and music</h2>
+      <ul>
+        <li>Only send music you own or have the rights to.</li>
+        <li>Sending music is not a deal. We listen to everything, but we can't use everything.</li>
+        <li>Nothing of yours goes in the game before we agree on it together, in writing.</li>
+        <li>If your music is used, your band is in the credits with a link.</li>
+      </ul>
+    </div></div>
+
+    <div class="panel"><div>
+      <h2>This website</h2>
+      <p>
+        The text, art, screenshots and the trailer on this site belong to Plecky. Press and creators can use the trailer
+        and screenshots from the <a href="/contact/">press kit</a> to write or make videos about the game. How we handle
+        your data is on the <a href="/privacy/">privacy page</a>.
+      </p>
+    </div></div>
+  </section>
+</Base>
+
+<style>
+  .terms { max-width: 860px; padding-top: 4rem; padding-bottom: 5rem; display: grid; gap: 1.5rem; }
+  .terms h1 { color: var(--top); font-size: clamp(3rem, 8vw, 5rem); }
+  .terms h2 { font-size: 2rem; color: var(--accent); }
+  .terms ul { margin: 0; padding-left: 1.2rem; }
+  .terms li { margin-bottom: 0.4rem; }
+</style>

@@ -10,6 +10,9 @@ export const SITE = {
   author: 'René Dohmen',
   linkedin: 'https://www.linkedin.com/in/renedohmen/',
   blog: 'https://renedohmen.nl/plecky-a-plectrum-with-rock-hair/',
+  discord: 'https://discord.gg/DVANeVGBe',
+  started: '2026',
+  country: 'NL',
 };
 
 // All sign-ups (testing, bands, bugs) land in this one Formspree form.
