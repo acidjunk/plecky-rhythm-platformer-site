@@ -41,7 +41,16 @@ const siteLd = {
       foundingLocation: { '@type': 'Country', name: 'Netherlands' },
       founder: { '@type': 'Person', '@id': `${SITE.url}/#rene`, name: SITE.author, url: SITE.linkedin, sameAs: [SITE.linkedin, 'https://renedohmen.nl/'] },
       sameAs: [SITE.discord, SITE.blog],
-      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: `${SITE.url}/contact/` },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: `${SITE.url}/contact/`, email: 'support@formatics.nl' },
+      parentOrganization: { '@id': `${SITE.url}/#formatics` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#formatics`,
+      name: 'Formatics',
+      url: 'https://formatics.nl/',
+      email: 'support@formatics.nl',
+      address: { '@type': 'PostalAddress', addressCountry: 'NL' },
     },
     {
       '@type': 'WebSite',
@@ -149,7 +158,7 @@ const siteLd = {
             <li><button class="linklike" type="button" data-open-consent>Cookie settings</button></li>
           </ul>
           <p class="dim" style="margin-top:0.8rem">
-            Made in the Netherlands by <a href={SITE.linkedin} rel="author">{SITE.author}</a> (and the kids). Read the <a href={SITE.blog}>dev blog</a>.
+            Made in the Netherlands by <a href={SITE.linkedin} rel="author">{SITE.author}</a> (and the kids). Published by Formatics. Read the <a href={SITE.blog}>dev blog</a>.
           </p>
         </div>
       </div>

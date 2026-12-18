@@ -1,23 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
+
+const updated = '18 December 2026';
+const mail = 'support@formatics.nl';
 ---
-<Base title="Privacy" description="What the Plecky website and game collect, and what we do with it. Short version: very little. No ads, no accounts, no tracking without your OK." world="blues">
+<Base
+  title="Privacy policy"
+  description="The privacy policy for the Plecky game and website. The game collects nothing at all. The site only counts visitors if you say yes."
+  world="blues"
+>
   <section class="wrap priv">
-    <p class="tag">Privacy</p>
-    <h1 class="stroke">The short version</h1>
+    <p class="tag">Privacy policy</p>
+    <h1 class="stroke">We don't want your data</h1>
+    <p class="lead">
+      Really. Plecky is a game about a plectrum with rock hair, not a data hoover. This page covers both the game and
+      this website. It's short, because there isn't much to tell.
+    </p>
+
+    <div class="tldr">
+      <h2>The short version</h2>
+      <ul>
+        <li><b>The game:</b> collects nothing. No accounts, no ads, no analytics, no tracking. Zero.</li>
+        <li><b>The website:</b> counts visitors with Google Analytics, but only with cookies if you click "Allow stats".</li>
+        <li><b>The forms:</b> what you type in goes to us, and we only use it for what you sent it for.</li>
+        <li><b>Questions?</b> Mail <a href={`mailto:${mail}`}>{mail}</a>.</li>
+      </ul>
+    </div>
+
+    <div class="panel"><div>
+      <h2>Who we are</h2>
+      <p>
+        Plecky is published by <b>Formatics</b>, from the Netherlands, and made by {SITE.author}. Formatics is the one
+        responsible for your data (the "controller", in GDPR words). For anything about privacy, mail
+        <a href={`mailto:${mail}`}>{mail}</a>.
+      </p>
+    </div></div>
 
     <div class="panel"><div>
       <h2>The game</h2>
-      <p>No accounts, no ads, nothing collected. LAN play (BAND) only talks to devices on your own Wi-Fi.</p>
+      <p>Plecky doesn't collect, store or send any personal data. Nothing. Not even anonymously.</p>
+      <ul>
+        <li>No account, no login, no sign-up.</li>
+        <li>No ads, no in-app purchases, no analytics, no crash reporters, no third-party trackers.</li>
+        <li>Your progress, stars, settings and your Plecky avatar are saved on your own device, and stay there.</li>
+        <li>BAND mode (playing with friends) only talks to other devices on your own Wi-Fi. Nothing goes over the internet.</li>
+        <li>If you plug in a MIDI instrument or game pad, the game only reads the buttons and notes to play. Nothing gets saved or sent.</li>
+      </ul>
+      <p>
+        You get Plecky through the App Store, Google Play or Steam. Those stores handle your purchase and have their
+        own privacy rules. We don't get your name or payment details from them, only sales totals.
+      </p>
+      <p>
+        Kids are welcome. Because the game collects nothing, it also collects nothing from kids.
+      </p>
     </div></div>
 
     <div class="panel"><div>
       <h2>This website</h2>
       <p>
-        We use Google Analytics to count visitors and see which pages people read. It only sets cookies if you click
-        "Allow stats". Without that, Google gets cookieless pings (no cookies, no ID). IP addresses are anonymized,
-        and we don't use any of it for ads.
+        We use <b>Google Analytics</b> to count how many people visit and which pages they read, so we know if
+        anyone is actually looking. It works like this:
+      </p>
+      <ul>
+        <li>Until you click "Allow stats", no analytics cookies are set. Google only gets cookieless pings: a page was viewed, without an ID that recognizes you.</li>
+        <li>Click "Allow stats" and Google Analytics sets cookies to tell visits apart. Your IP address is anonymized.</li>
+        <li>Ads and ad personalization are switched off. We don't sell anything to anyone.</li>
+        <li>Changed your mind? Use the button below or "Cookie settings" at the bottom of every page.</li>
+      </ul>
+      <p>
+        Your cookie choice itself is saved in your browser (local storage), so we don't have to ask every time.
+      </p>
+      <p>
+        The site is hosted on GitHub Pages. Like any web server, GitHub may keep technical logs (like IP addresses) for
+        security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.
       </p>
       <p><button class="btn" type="button" data-open-consent><span>Change my cookie choice</span></button></p>
     </div></div>
@@ -25,10 +81,41 @@ import { SITE } from '../config';
     <div class="panel"><div>
       <h2>The forms</h2>
       <p>
-        The sign-up and bug forms go through <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>, which mails
-        them to us. We only use your mail address to send you the test invite, answer your band or bug message, and nothing
-        else. Want it removed? Send a message on <a href={SITE.linkedin}>LinkedIn</a> or <a href={SITE.discord}>Discord</a>. Also see the <a href="/terms/">terms</a>.
+        The play test, band and bug forms go through <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>,
+        which mails them to us. We only use what you fill in for the reason you sent it: a test invite, an answer about
+        your music, or fixing your bug. No newsletter you didn't ask for, and we never sell or share it.
       </p>
+      <p>
+        We keep it as long as it's useful: for the play test until the test is over, for bands and bugs until we're done
+        talking. Want it gone sooner? Mail us and it's gone.
+      </p>
+    </div></div>
+
+    <div class="panel"><div>
+      <h2>Discord and other links</h2>
+      <p>
+        The <a href={SITE.discord} rel="noopener">Plecky Discord</a>, LinkedIn and the dev blog are other websites with
+        their own privacy rules. What you post on Discord is visible to the other people on the server.
+      </p>
+    </div></div>
+
+    <div class="panel"><div>
+      <h2>Your rights</h2>
+      <p>
+        Under the GDPR you can ask what we have about you, have it changed or removed, or object to how we use it. Just
+        mail <a href={`mailto:${mail}`}>{mail}</a>, we'll sort it out. If you think we're doing something wrong, you can
+        also complain to the Dutch data protection authority, the
+        <a href="https://autoriteitpersoonsgegevens.nl/">Autoriteit Persoonsgegevens</a>.
+      </p>
+    </div></div>
+
+    <div class="panel"><div>
+      <h2>Changes</h2>
+      <p>
+        If the game or the site ever starts doing something new with data, this page changes first. The date below tells
+        you when that last happened.
+      </p>
+      <p class="dim">Last updated: {updated}. Also see the <a href="/terms/">terms</a>.</p>
     </div></div>
   </section>
 </Base>
@@ -37,4 +124,11 @@ import { SITE } from '../config';
   .priv { max-width: 860px; padding-top: 4rem; padding-bottom: 5rem; display: grid; gap: 1.5rem; }
   .priv h1 { color: var(--top); font-size: clamp(3rem, 8vw, 5rem); }
   .priv h2 { font-size: 2rem; color: var(--accent); }
+  .lead { font-size: 1.45rem; max-width: 48ch; margin: 0; }
+  .priv ul { margin: 0 0 1em; padding-left: 1.2rem; }
+  .priv li { margin-bottom: 0.4rem; }
+  .tldr { background: var(--top); color: #1C1430; padding: 1.4rem 1.6rem; border: 3px solid var(--outline); box-shadow: 8px 8px 0 var(--ground); transform: rotate(-0.6deg); }
+  .tldr h2 { color: #1C1430; }
+  .tldr a { color: #1C1430; font-weight: 700; }
+  .tldr ul { margin: 0; }
 </style>
